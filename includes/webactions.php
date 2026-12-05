@@ -10,7 +10,8 @@
  * @return string the new reply link
  */
 function autonomie_webaction_comment_reply_link( $link, $args, $comment, $post ) {
-	if ( ! $post ) {
+	// Do not wrap a link that already is a web action.
+	if ( ! $post || false !== strpos( $link, '<indie-action' ) ) {
 		return $link;
 	}
 	$permalink = get_permalink( $post->ID );
